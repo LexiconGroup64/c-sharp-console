@@ -1,6 +1,46 @@
 ﻿
-
 using _4_Inheritance;
+
+Profile.ProfileBuilder builder = Profile
+    .CreateBuilder(new Person());
+builder.UseEducations();
+builder.UseExperience();
+builder.UseSummary("The documentation identifies any feature first");
+Profile profile = builder.Build();
+
+Profile profile2 = Profile
+    .CreateBuilder(new Person())
+    .UseEducations()
+    .UseExperience()
+    .UseEndorsements("Greta is brilliant!")
+    .UseSummary("The documentation identifies any feature first")
+    .Build();
+
+Console.WriteLine(profile2.Endorsements[0]);
+
+Console.Read();
+
+
+string extensionCheck = "To be changed";
+
+string converted = extensionCheck
+    .FullConversion()
+    .SomeConversion()
+    .HumbleConversion();
+
+Console.WriteLine(extensionCheck.PadLeft(2));
+
+Console.Read();
+
+
+
+string textSnippet = "null";
+
+textSnippet ??= "Empty";
+
+Console.WriteLine(textSnippet);
+
+Console.Read();
 
 try
 {
@@ -14,10 +54,11 @@ catch
 
 
 
+
 bool valueOkay = false;
 while (valueOkay == false)
 {
-    string userValue = Console.ReadLine();
+    string userValue = Console.ReadLine() ?? "";
     try
     {
         valueOkay = true;
@@ -51,6 +92,10 @@ List<Address> addresses = new List<Address>()
     new Address(3, "Alpvägen", "Hög"),
     new Address(4, "Lindblomsgatan", "Gråbo")
 };
+
+bool? tested = null;
+
+string? city = addresses?[2]?.City;
 
 List<Address> newAddresses = addresses
     .Where(a => a.Id > 1)
@@ -98,7 +143,7 @@ List<string> newNumbers = numbers
     .Order()
     .ToList();
 
-int amount = newNumbers.Count();
+
 
 foreach (string num in newNumbers)
 {

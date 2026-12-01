@@ -7,9 +7,19 @@ public class LifeInsurance : IInsurance, IReceipt
 {
     public int StartYear { get; set; }
 
+    public LifeInsurance()
+    {
+        
+    }
+
+    public LifeInsurance(int StartYear)
+    {
+        this.StartYear = StartYear;
+    }
+
     public bool SignUp(Person person)
     {
-        string age = Console.ReadLine();
+        string age = Console.ReadLine()!;
         try
         {
             int ageNumber = Int32.Parse(age);
@@ -24,7 +34,7 @@ public class LifeInsurance : IInsurance, IReceipt
 
     public bool SignUp()
     {
-        string age = Console.ReadLine();
+        string age = Console.ReadLine(); 
         try
         {
             int ageNumber = Int16.Parse(age);
@@ -47,7 +57,8 @@ public Money ClaimCompensation(Incident incident)
 
     public bool ChangeData(int changedData)
     {
-        throw new NotImplementedException();
+        if (changedData > 210) return false;
+        return true;
     }
 
     public Receipt GetReceipt(string transaction)
