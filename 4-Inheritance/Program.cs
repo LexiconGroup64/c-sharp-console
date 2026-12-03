@@ -1,5 +1,58 @@
 ﻿
 using _4_Inheritance;
+using _4_Inheritance.Observer;
+using _4_Inheritance.Strategy;
+
+SubjectLearning learning = new SubjectLearning();
+
+Console.WriteLine("Choose strategy:");
+string choice = Console.ReadLine();
+
+learning.SetStrategy(choice);
+
+List<string> result = learning.ElaborateLearning(["Childhood", "Maturity", "Age"]);
+
+foreach (var item in result)
+{
+    Console.WriteLine(item);
+}
+
+Console.Read();
+
+MatchScore score = new MatchScore();
+Display client = new Display();
+
+score.Subscribe(client);
+
+score.Subscribe(new Display());
+score.Subscribe(new Display());
+
+score.SendScore("VLT–Gränges BK 2–0");
+
+Console.Read();
+
+
+string productChoice = "motorcycle";
+
+IProduct newProduct = productChoice switch
+{
+    "car" => new Car(),
+    "motorcycle" => new Motorcycle(),
+    "boat" => new Boat()
+};
+
+IProduct product = ProductStore.CreateProduct(productChoice);
+ITransport shipping = new Shipping();
+shipping.SendingOrder(newProduct);
+
+Console.WriteLine(product.GetType());
+
+Console.Read();
+
+IProduct bike = new Motorcycle();
+
+
+
 
 Profile.ProfileBuilder builder = Profile
     .CreateBuilder(new Person());
@@ -15,6 +68,10 @@ Profile profile2 = Profile
     .UseEndorsements("Greta is brilliant!")
     .UseSummary("The documentation identifies any feature first")
     .Build();
+
+
+
+
 
 Console.WriteLine(profile2.Endorsements[0]);
 
