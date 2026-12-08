@@ -6,6 +6,13 @@ namespace _4_Inheritance;
 public class LifeInsurance : IInsurance, IReceipt
 {
     public int StartYear { get; set; }
+    public Money Amount { get; set; }
+    public Money Price { get; set; }
+    public LifeInsuree Insuree { get; set; }
+    public List<Person> Beneficiaries { get; set; }
+    public List<Account> BankAccounts { get; set; }
+    
+    
 
     public LifeInsurance()
     {
