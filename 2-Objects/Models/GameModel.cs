@@ -5,6 +5,6 @@ public class GameModel
     public bool TryKillOpponent()
     {
         Sword sword = new Sword();
-        useSword(sword, opponent);
+       return false;
     }
 }
