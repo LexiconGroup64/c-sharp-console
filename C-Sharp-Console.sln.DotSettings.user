@@ -14,5 +14,5 @@
   &lt;Solution /&gt;
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=d4c8fc48_002Db963_002D4f9e_002D9bfb_002D3b6eb396a881/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Test1" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
-  &lt;Project Location="/Users/tobiasengberg/Downloads/Group 64/C-Sharp-Console/InheritanceTests" Presentation="&amp;lt;InheritanceTests&amp;gt;" /&gt;
+  &lt;Project Location="InheritanceTests" Presentation="&amp;lt;InheritanceTests&amp;gt;" /&gt;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

@@ -1,7 +1,22 @@
 ﻿
 using _4_Inheritance;
 using _4_Inheritance.Observer;
+using _4_Inheritance.Services;
 using _4_Inheritance.Strategy;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+HostApplicationBuilder builder = Host.CreateApplicationBuilder();
+builder.Services.AddSingleton<ICaseService, CaseService>();
+
+IHost host = builder.Build();
+
+
+var serviceChoice = host.Services.GetRequiredService<ICaseService>();
+
+serviceChoice.Report("Case");
+
+Console.Read();
 
 SubjectLearning learning = new SubjectLearning();
 
@@ -54,12 +69,12 @@ IProduct bike = new Motorcycle();
 
 
 
-Profile.ProfileBuilder builder = Profile
+Profile.ProfileBuilder newBuilder = Profile
     .CreateBuilder(new Person());
-builder.UseEducations();
-builder.UseExperience();
-builder.UseSummary("The documentation identifies any feature first");
-Profile profile = builder.Build();
+newBuilder.UseEducations();
+newBuilder.UseExperience();
+newBuilder.UseSummary("The documentation identifies any feature first");
+Profile profile = newBuilder.Build();
 
 Profile profile2 = Profile
     .CreateBuilder(new Person())
